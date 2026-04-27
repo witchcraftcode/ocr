@@ -1,3 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+pytesseract
 numpy
 pandas
 matplotlib
@@ -15,3 +19,4 @@ fuzzywuzzy
 python-dateutil
 PyYAML
 ipython-autotime
+pytest
