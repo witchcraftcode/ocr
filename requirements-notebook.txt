@@ -1,0 +1,12 @@
+# Optional dependencies for infraguard-invoice.ipynb.
+# These are intentionally kept out of requirements.txt so the API,
+# Docker image, CI tests, and metrics scripts do not install the heavy
+# VLM research stack by default.
+torch
+transformers>=4.49.0
+accelerate
+datasets
+peft
+bitsandbytes
+tensorboard
+ipython-autotime

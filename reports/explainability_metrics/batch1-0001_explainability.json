@@ -1,0 +1,1939 @@
+{
+  "image": "/Users/ashimaverma/OCR/batch1-0001.jpg",
+  "ocr_confidence": 94.14084507042253,
+  "ocr_engine_config": "--oem 3 --psm 4 -c preserve_interword_spaces=1",
+  "model_version": "invoice-token-tagger-v1",
+  "extraction_sources": {
+    "invoice_number": "custom_template_decoder",
+    "invoice_date": "trained_token_tagger",
+    "seller_name": "custom_template_decoder",
+    "client_name": "custom_template_decoder",
+    "tax_percentage": "custom_template_decoder",
+    "tax_amount": "custom_template_decoder",
+    "total_amount": "custom_template_decoder"
+  },
+  "parsed_invoice": {
+    "invoice_number": "51109338",
+    "invoice_date": "2013-04-13",
+    "seller_name": "Andrews, Kirby and Valdez",
+    "client_name": "Becker Ltd",
+    "tax_percentage": 10,
+    "tax_amount": 564.02,
+    "gross_worth": 6204.19
+  },
+  "word_boxes": [
+    {
+      "text": "Invoice",
+      "confidence": 96.0,
+      "left": 136,
+      "top": 77,
+      "width": 130,
+      "height": 26
+    },
+    {
+      "text": "no:",
+      "confidence": 96.0,
+      "left": 283,
+      "top": 83,
+      "width": 53,
+      "height": 20
+    },
+    {
+      "text": "51109338",
+      "confidence": 96.0,
+      "left": 353,
+      "top": 77,
+      "width": 181,
+      "height": 26
+    },
+    {
+      "text": "Date",
+      "confidence": 96.0,
+      "left": 136,
+      "top": 146,
+      "width": 69,
+      "height": 22
+    },
+    {
+      "text": "of",
+      "confidence": 96.0,
+      "left": 218,
+      "top": 145,
+      "width": 28,
+      "height": 23
+    },
+    {
+      "text": "issue:",
+      "confidence": 96.0,
+      "left": 258,
+      "top": 145,
+      "width": 83,
+      "height": 24
+    },
+    {
+      "text": "04/13/2013",
+      "confidence": 96.0,
+      "left": 805,
+      "top": 145,
+      "width": 171,
+      "height": 26
+    },
+    {
+      "text": "Seller:",
+      "confidence": 96.0,
+      "left": 135,
+      "top": 443,
+      "width": 117,
+      "height": 41
+    },
+    {
+      "text": "Client:",
+      "confidence": 96.0,
+      "left": 828,
+      "top": 447,
+      "width": 118,
+      "height": 25
+    },
+    {
+      "text": "Andrews,",
+      "confidence": 96.0,
+      "left": 142,
+      "top": 510,
+      "width": 126,
+      "height": 24
+    },
+    {
+      "text": "Kirby",
+      "confidence": 95.0,
+      "left": 282,
+      "top": 510,
+      "width": 68,
+      "height": 27
+    },
+    {
+      "text": "and",
+      "confidence": 96.0,
+      "left": 361,
+      "top": 510,
+      "width": 48,
+      "height": 21
+    },
+    {
+      "text": "Valdez",
+      "confidence": 96.0,
+      "left": 421,
+      "top": 510,
+      "width": 91,
+      "height": 21
+    },
+    {
+      "text": "Becker",
+      "confidence": 96.0,
+      "left": 837,
+      "top": 510,
+      "width": 93,
+      "height": 21
+    },
+    {
+      "text": "Ltd",
+      "confidence": 96.0,
+      "left": 942,
+      "top": 510,
+      "width": 39,
+      "height": 21
+    },
+    {
+      "text": "58861",
+      "confidence": 96.0,
+      "left": 144,
+      "top": 546,
+      "width": 83,
+      "height": 21
+    },
+    {
+      "text": "Gonzalez",
+      "confidence": 94.0,
+      "left": 240,
+      "top": 546,
+      "width": 125,
+      "height": 21
+    },
+    {
+      "text": "Prairie",
+      "confidence": 96.0,
+      "left": 377,
+      "top": 546,
+      "width": 85,
+      "height": 21
+    },
+    {
+      "text": "8012",
+      "confidence": 96.0,
+      "left": 836,
+      "top": 546,
+      "width": 66,
+      "height": 21
+    },
+    {
+      "text": "Stewart",
+      "confidence": 96.0,
+      "left": 916,
+      "top": 546,
+      "width": 105,
+      "height": 21
+    },
+    {
+      "text": "Summit",
+      "confidence": 96.0,
+      "left": 1032,
+      "top": 546,
+      "width": 106,
+      "height": 21
+    },
+    {
+      "text": "Apt.",
+      "confidence": 95.0,
+      "left": 1148,
+      "top": 547,
+      "width": 53,
+      "height": 26
+    },
+    {
+      "text": "455",
+      "confidence": 94.0,
+      "left": 1214,
+      "top": 547,
+      "width": 49,
+      "height": 20
+    },
+    {
+      "text": "Lake",
+      "confidence": 92.0,
+      "left": 144,
+      "top": 582,
+      "width": 62,
+      "height": 21
+    },
+    {
+      "text": "Daniellefurt,",
+      "confidence": 90.0,
+      "left": 219,
+      "top": 582,
+      "width": 166,
+      "height": 24
+    },
+    {
+      "text": "IN",
+      "confidence": 85.0,
+      "left": 399,
+      "top": 583,
+      "width": 24,
+      "height": 20
+    },
+    {
+      "text": "57228",
+      "confidence": 85.0,
+      "left": 437,
+      "top": 582,
+      "width": 84,
+      "height": 21
+    },
+    {
+      "text": "North",
+      "confidence": 96.0,
+      "left": 837,
+      "top": 582,
+      "width": 73,
+      "height": 21
+    },
+    {
+      "text": "Douglas,",
+      "confidence": 95.0,
+      "left": 924,
+      "top": 582,
+      "width": 116,
+      "height": 27
+    },
+    {
+      "text": "AZ",
+      "confidence": 96.0,
+      "left": 1052,
+      "top": 583,
+      "width": 36,
+      "height": 20
+    },
+    {
+      "text": "95355",
+      "confidence": 96.0,
+      "left": 1100,
+      "top": 582,
+      "width": 84,
+      "height": 21
+    },
+    {
+      "text": "Tax",
+      "confidence": 96.0,
+      "left": 141,
+      "top": 654,
+      "width": 50,
+      "height": 20
+    },
+    {
+      "text": "Id:",
+      "confidence": 93.0,
+      "left": 203,
+      "top": 653,
+      "width": 30,
+      "height": 21
+    },
+    {
+      "text": "945-82-2137",
+      "confidence": 92.0,
+      "left": 247,
+      "top": 653,
+      "width": 175,
+      "height": 21
+    },
+    {
+      "text": "Tax",
+      "confidence": 96.0,
+      "left": 834,
+      "top": 654,
+      "width": 50,
+      "height": 20
+    },
+    {
+      "text": "Id:",
+      "confidence": 93.0,
+      "left": 896,
+      "top": 653,
+      "width": 30,
+      "height": 21
+    },
+    {
+      "text": "942-80-0517",
+      "confidence": 90.0,
+      "left": 939,
+      "top": 653,
+      "width": 176,
+      "height": 21
+    },
+    {
+      "text": "IBAN:",
+      "confidence": 89.0,
+      "left": 144,
+      "top": 689,
+      "width": 71,
+      "height": 20
+    },
+    {
+      "text": "GB75MCRL06841367619257",
+      "confidence": 89.0,
+      "left": 228,
+      "top": 688,
+      "width": 398,
+      "height": 21
+    },
+    {
+      "text": "ITEMS",
+      "confidence": 96.0,
+      "left": 136,
+      "top": 763,
+      "width": 110,
+      "height": 26
+    },
+    {
+      "text": "No.",
+      "confidence": 96.0,
+      "left": 162,
+      "top": 845,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "text": "Description",
+      "confidence": 96.0,
+      "left": 242,
+      "top": 845,
+      "width": 140,
+      "height": 30
+    },
+    {
+      "text": "Qty",
+      "confidence": 96.0,
+      "left": 681,
+      "top": 845,
+      "width": 43,
+      "height": 30
+    },
+    {
+      "text": "UM",
+      "confidence": 94.0,
+      "left": 781,
+      "top": 850,
+      "width": 36,
+      "height": 16
+    },
+    {
+      "text": "Net",
+      "confidence": 96.0,
+      "left": 903,
+      "top": 850,
+      "width": 42,
+      "height": 16
+    },
+    {
+      "text": "price",
+      "confidence": 96.0,
+      "left": 955,
+      "top": 849,
+      "width": 60,
+      "height": 22
+    },
+    {
+      "text": "Net",
+      "confidence": 95.0,
+      "left": 1062,
+      "top": 850,
+      "width": 41,
+      "height": 16
+    },
+    {
+      "text": "worth",
+      "confidence": 95.0,
+      "left": 1113,
+      "top": 849,
+      "width": 70,
+      "height": 17
+    },
+    {
+      "text": "VAT",
+      "confidence": 90.0,
+      "left": 1231,
+      "top": 850,
+      "width": 49,
+      "height": 16
+    },
+    {
+      "text": "[%]",
+      "confidence": 90.0,
+      "left": 1290,
+      "top": 849,
+      "width": 39,
+      "height": 20
+    },
+    {
+      "text": "Gross",
+      "confidence": 96.0,
+      "left": 1430,
+      "top": 849,
+      "width": 69,
+      "height": 17
+    },
+    {
+      "text": "worth",
+      "confidence": 96.0,
+      "left": 1428,
+      "top": 876,
+      "width": 70,
+      "height": 17
+    },
+    {
+      "text": "As",
+      "confidence": 31.0,
+      "left": 173,
+      "top": 937,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "text": "CLEARANCE!",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 936,
+      "width": 139,
+      "height": 17
+    },
+    {
+      "text": "Fast",
+      "confidence": 96.0,
+      "left": 392,
+      "top": 937,
+      "width": 44,
+      "height": 16
+    },
+    {
+      "text": "Dell",
+      "confidence": 96.0,
+      "left": 446,
+      "top": 936,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "Desktop",
+      "confidence": 95.0,
+      "left": 496,
+      "top": 936,
+      "width": 88,
+      "height": 22
+    },
+    {
+      "text": "3,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 936,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 936,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "209,00",
+      "confidence": 96.0,
+      "left": 939,
+      "top": 936,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "627,00",
+      "confidence": 96.0,
+      "left": 1109,
+      "top": 936,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "10%",
+      "confidence": 96.0,
+      "left": 1284,
+      "top": 936,
+      "width": 46,
+      "height": 18
+    },
+    {
+      "text": "689,70",
+      "confidence": 96.0,
+      "left": 1423,
+      "top": 936,
+      "width": 76,
+      "height": 20
+    },
+    {
+      "text": "Computer",
+      "confidence": 95.0,
+      "left": 241,
+      "top": 963,
+      "width": 110,
+      "height": 22
+    },
+    {
+      "text": "PC",
+      "confidence": 95.0,
+      "left": 360,
+      "top": 963,
+      "width": 25,
+      "height": 17
+    },
+    {
+      "text": "DUAL",
+      "confidence": 96.0,
+      "left": 396,
+      "top": 964,
+      "width": 59,
+      "height": 16
+    },
+    {
+      "text": "CORE",
+      "confidence": 96.0,
+      "left": 463,
+      "top": 963,
+      "width": 60,
+      "height": 17
+    },
+    {
+      "text": "WINDOWS",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 991,
+      "width": 114,
+      "height": 17
+    },
+    {
+      "text": "10",
+      "confidence": 93.0,
+      "left": 365,
+      "top": 991,
+      "width": 25,
+      "height": 17
+    },
+    {
+      "text": "4/8/16GB",
+      "confidence": 93.0,
+      "left": 399,
+      "top": 991,
+      "width": 102,
+      "height": 19
+    },
+    {
+      "text": "RAM",
+      "confidence": 96.0,
+      "left": 511,
+      "top": 992,
+      "width": 46,
+      "height": 16
+    },
+    {
+      "text": "2.",
+      "confidence": 96.0,
+      "left": 172,
+      "top": 1050,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "text": "HP",
+      "confidence": 87.0,
+      "left": 242,
+      "top": 1051,
+      "width": 27,
+      "height": 16
+    },
+    {
+      "text": "T520",
+      "confidence": 87.0,
+      "left": 277,
+      "top": 1050,
+      "width": 55,
+      "height": 17
+    },
+    {
+      "text": "Thin",
+      "confidence": 95.0,
+      "left": 340,
+      "top": 1050,
+      "width": 46,
+      "height": 17
+    },
+    {
+      "text": "Client",
+      "confidence": 96.0,
+      "left": 396,
+      "top": 1050,
+      "width": 63,
+      "height": 17
+    },
+    {
+      "text": "Computer",
+      "confidence": 96.0,
+      "left": 468,
+      "top": 1051,
+      "width": 109,
+      "height": 21
+    },
+    {
+      "text": "5,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 1050,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1050,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "37,75",
+      "confidence": 96.0,
+      "left": 954,
+      "top": 1050,
+      "width": 60,
+      "height": 20
+    },
+    {
+      "text": "188,75",
+      "confidence": 96.0,
+      "left": 1110,
+      "top": 1050,
+      "width": 73,
+      "height": 20
+    },
+    {
+      "text": "10%",
+      "confidence": 95.0,
+      "left": 1284,
+      "top": 1050,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "207,63",
+      "confidence": 96.0,
+      "left": 1424,
+      "top": 1050,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "AMD",
+      "confidence": 93.0,
+      "left": 240,
+      "top": 1079,
+      "width": 50,
+      "height": 16
+    },
+    {
+      "text": "GX-212JC",
+      "confidence": 92.0,
+      "left": 300,
+      "top": 1078,
+      "width": 102,
+      "height": 21
+    },
+    {
+      "text": "1.2GHz",
+      "confidence": 92.0,
+      "left": 413,
+      "top": 1078,
+      "width": 78,
+      "height": 17
+    },
+    {
+      "text": "4GB",
+      "confidence": 92.0,
+      "left": 500,
+      "top": 1078,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "RAM",
+      "confidence": 96.0,
+      "left": 554,
+      "top": 1079,
+      "width": 46,
+      "height": 16
+    },
+    {
+      "text": "TESTED",
+      "confidence": 93.0,
+      "left": 240,
+      "top": 1106,
+      "width": 85,
+      "height": 17
+    },
+    {
+      "text": "!!READ",
+      "confidence": 91.0,
+      "left": 337,
+      "top": 1107,
+      "width": 75,
+      "height": 16
+    },
+    {
+      "text": "BELOW!!",
+      "confidence": 89.0,
+      "left": 422,
+      "top": 1106,
+      "width": 94,
+      "height": 17
+    },
+    {
+      "text": "3:",
+      "confidence": 86.0,
+      "left": 172,
+      "top": 1165,
+      "width": 17,
+      "height": 18
+    },
+    {
+      "text": "gaming",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 1165,
+      "width": 81,
+      "height": 22
+    },
+    {
+      "text": "pc",
+      "confidence": 95.0,
+      "left": 333,
+      "top": 1169,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "text": "desktop",
+      "confidence": 95.0,
+      "left": 365,
+      "top": 1165,
+      "width": 87,
+      "height": 22
+    },
+    {
+      "text": "computer",
+      "confidence": 96.0,
+      "left": 461,
+      "top": 1166,
+      "width": 106,
+      "height": 21
+    },
+    {
+      "text": "1,00",
+      "confidence": 96.0,
+      "left": 677,
+      "top": 1165,
+      "width": 46,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1165,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "400,00",
+      "confidence": 96.0,
+      "left": 939,
+      "top": 1165,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "400,00",
+      "confidence": 96.0,
+      "left": 1108,
+      "top": 1165,
+      "width": 75,
+      "height": 19
+    },
+    {
+      "text": "10%",
+      "confidence": 96.0,
+      "left": 1284,
+      "top": 1165,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "440,00",
+      "confidence": 96.0,
+      "left": 1423,
+      "top": 1165,
+      "width": 76,
+      "height": 20
+    },
+    {
+      "text": "4.",
+      "confidence": 92.0,
+      "left": 171,
+      "top": 1226,
+      "width": 18,
+      "height": 16
+    },
+    {
+      "text": "12-Core",
+      "confidence": 92.0,
+      "left": 242,
+      "top": 1225,
+      "width": 85,
+      "height": 17
+    },
+    {
+      "text": "Gaming",
+      "confidence": 96.0,
+      "left": 336,
+      "top": 1225,
+      "width": 84,
+      "height": 22
+    },
+    {
+      "text": "Computer",
+      "confidence": 96.0,
+      "left": 430,
+      "top": 1225,
+      "width": 110,
+      "height": 22
+    },
+    {
+      "text": "3,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 1225,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1225,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "464,89",
+      "confidence": 96.0,
+      "left": 939,
+      "top": 1225,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "1",
+      "confidence": 86.0,
+      "left": 1088,
+      "top": 1226,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "394,67",
+      "confidence": 86.0,
+      "left": 1109,
+      "top": 1225,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "10%",
+      "confidence": 95.0,
+      "left": 1284,
+      "top": 1225,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "1",
+      "confidence": 11.0,
+      "left": 1403,
+      "top": 1226,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "534,14",
+      "confidence": 11.0,
+      "left": 1424,
+      "top": 1225,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "Desktop",
+      "confidence": 96.0,
+      "left": 242,
+      "top": 1252,
+      "width": 88,
+      "height": 22
+    },
+    {
+      "text": "PC",
+      "confidence": 95.0,
+      "left": 341,
+      "top": 1252,
+      "width": 26,
+      "height": 17
+    },
+    {
+      "text": "Tower",
+      "confidence": 95.0,
+      "left": 375,
+      "top": 1253,
+      "width": 68,
+      "height": 16
+    },
+    {
+      "text": "Affordable",
+      "confidence": 96.0,
+      "left": 450,
+      "top": 1252,
+      "width": 114,
+      "height": 17
+    },
+    {
+      "text": "GAMING",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 1280,
+      "width": 89,
+      "height": 17
+    },
+    {
+      "text": "PC",
+      "confidence": 93.0,
+      "left": 341,
+      "top": 1280,
+      "width": 26,
+      "height": 17
+    },
+    {
+      "text": "8GB",
+      "confidence": 92.0,
+      "left": 376,
+      "top": 1280,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "AMD",
+      "confidence": 96.0,
+      "left": 429,
+      "top": 1281,
+      "width": 50,
+      "height": 16
+    },
+    {
+      "text": "Vega",
+      "confidence": 96.0,
+      "left": 488,
+      "top": 1281,
+      "width": 54,
+      "height": 21
+    },
+    {
+      "text": "RGB",
+      "confidence": 96.0,
+      "left": 553,
+      "top": 1280,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "ah",
+      "confidence": 27.0,
+      "left": 172,
+      "top": 1340,
+      "width": 17,
+      "height": 16
+    },
+    {
+      "text": "Custom",
+      "confidence": 95.0,
+      "left": 241,
+      "top": 1339,
+      "width": 82,
+      "height": 17
+    },
+    {
+      "text": "Build",
+      "confidence": 95.0,
+      "left": 334,
+      "top": 1339,
+      "width": 52,
+      "height": 17
+    },
+    {
+      "text": "Dell",
+      "confidence": 96.0,
+      "left": 397,
+      "top": 1339,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "Optiplex",
+      "confidence": 93.0,
+      "left": 446,
+      "top": 1339,
+      "width": 92,
+      "height": 22
+    },
+    {
+      "text": "9020",
+      "confidence": 93.0,
+      "left": 547,
+      "top": 1339,
+      "width": 54,
+      "height": 17
+    },
+    {
+      "text": "5,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 1339,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1339,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "221,99",
+      "confidence": 96.0,
+      "left": 939,
+      "top": 1339,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "1",
+      "confidence": 3.0,
+      "left": 1088,
+      "top": 1340,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "109,95",
+      "confidence": 3.0,
+      "left": 1110,
+      "top": 1339,
+      "width": 73,
+      "height": 20
+    },
+    {
+      "text": "10%",
+      "confidence": 96.0,
+      "left": 1284,
+      "top": 1339,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "1",
+      "confidence": 59.0,
+      "left": 1403,
+      "top": 1340,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "220,95",
+      "confidence": 59.0,
+      "left": 1424,
+      "top": 1339,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "MT",
+      "confidence": 92.0,
+      "left": 242,
+      "top": 1368,
+      "width": 31,
+      "height": 16
+    },
+    {
+      "text": "i5-4570",
+      "confidence": 90.0,
+      "left": 282,
+      "top": 1367,
+      "width": 81,
+      "height": 17
+    },
+    {
+      "text": "3.20GHz",
+      "confidence": 91.0,
+      "left": 373,
+      "top": 1367,
+      "width": 93,
+      "height": 17
+    },
+    {
+      "text": "Desktop",
+      "confidence": 96.0,
+      "left": 476,
+      "top": 1367,
+      "width": 88,
+      "height": 22
+    },
+    {
+      "text": "Computer",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 1395,
+      "width": 110,
+      "height": 22
+    },
+    {
+      "text": "PC",
+      "confidence": 96.0,
+      "left": 360,
+      "top": 1395,
+      "width": 25,
+      "height": 17
+    },
+    {
+      "text": "6.",
+      "confidence": 95.0,
+      "left": 172,
+      "top": 1454,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "text": "Dell",
+      "confidence": 95.0,
+      "left": 242,
+      "top": 1454,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "Optiplex",
+      "confidence": 96.0,
+      "left": 291,
+      "top": 1454,
+      "width": 92,
+      "height": 22
+    },
+    {
+      "text": "990",
+      "confidence": 96.0,
+      "left": 392,
+      "top": 1454,
+      "width": 40,
+      "height": 17
+    },
+    {
+      "text": "MT",
+      "confidence": 96.0,
+      "left": 442,
+      "top": 1455,
+      "width": 31,
+      "height": 16
+    },
+    {
+      "text": "Computer",
+      "confidence": 96.0,
+      "left": 481,
+      "top": 1454,
+      "width": 110,
+      "height": 22
+    },
+    {
+      "text": "4,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 1454,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1454,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "269,95",
+      "confidence": 96.0,
+      "left": 939,
+      "top": 1454,
+      "width": 75,
+      "height": 19
+    },
+    {
+      "text": "1",
+      "confidence": 47.0,
+      "left": 1088,
+      "top": 1455,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "079,80",
+      "confidence": 47.0,
+      "left": 1109,
+      "top": 1454,
+      "width": 74,
+      "height": 19
+    },
+    {
+      "text": "10%",
+      "confidence": 96.0,
+      "left": 1284,
+      "top": 1454,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "1",
+      "confidence": 30.0,
+      "left": 1403,
+      "top": 1455,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "187,78",
+      "confidence": 30.0,
+      "left": 1424,
+      "top": 1454,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "PC",
+      "confidence": 96.0,
+      "left": 242,
+      "top": 1482,
+      "width": 26,
+      "height": 17
+    },
+    {
+      "text": "Quad",
+      "confidence": 96.0,
+      "left": 277,
+      "top": 1482,
+      "width": 56,
+      "height": 20
+    },
+    {
+      "text": "Core",
+      "confidence": 92.0,
+      "left": 344,
+      "top": 1482,
+      "width": 49,
+      "height": 17
+    },
+    {
+      "text": "i7",
+      "confidence": 91.0,
+      "left": 403,
+      "top": 1482,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "text": "3.4GHz",
+      "confidence": 96.0,
+      "left": 430,
+      "top": 1482,
+      "width": 79,
+      "height": 17
+    },
+    {
+      "text": "16GB",
+      "confidence": 96.0,
+      "left": 519,
+      "top": 1482,
+      "width": 57,
+      "height": 17
+    },
+    {
+      "text": "2TB",
+      "confidence": 92.0,
+      "left": 242,
+      "top": 1510,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "HD",
+      "confidence": 96.0,
+      "left": 292,
+      "top": 1511,
+      "width": 31,
+      "height": 16
+    },
+    {
+      "text": "Windows",
+      "confidence": 96.0,
+      "left": 332,
+      "top": 1510,
+      "width": 98,
+      "height": 17
+    },
+    {
+      "text": "10",
+      "confidence": 95.0,
+      "left": 440,
+      "top": 1510,
+      "width": 24,
+      "height": 17
+    },
+    {
+      "text": "Pro",
+      "confidence": 96.0,
+      "left": 475,
+      "top": 1511,
+      "width": 33,
+      "height": 16
+    },
+    {
+      "text": "Ee",
+      "confidence": 33.0,
+      "left": 172,
+      "top": 1570,
+      "width": 17,
+      "height": 16
+    },
+    {
+      "text": "Dell",
+      "confidence": 96.0,
+      "left": 242,
+      "top": 1569,
+      "width": 39,
+      "height": 17
+    },
+    {
+      "text": "Core",
+      "confidence": 96.0,
+      "left": 291,
+      "top": 1569,
+      "width": 50,
+      "height": 17
+    },
+    {
+      "text": "2",
+      "confidence": 96.0,
+      "left": 351,
+      "top": 1569,
+      "width": 10,
+      "height": 17
+    },
+    {
+      "text": "Duo",
+      "confidence": 96.0,
+      "left": 372,
+      "top": 1570,
+      "width": 42,
+      "height": 16
+    },
+    {
+      "text": "Desktop",
+      "confidence": 96.0,
+      "left": 424,
+      "top": 1569,
+      "width": 89,
+      "height": 22
+    },
+    {
+      "text": "5,00",
+      "confidence": 96.0,
+      "left": 676,
+      "top": 1569,
+      "width": 47,
+      "height": 20
+    },
+    {
+      "text": "each",
+      "confidence": 96.0,
+      "left": 773,
+      "top": 1569,
+      "width": 51,
+      "height": 17
+    },
+    {
+      "text": "168,00",
+      "confidence": 95.0,
+      "left": 940,
+      "top": 1569,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "840,00",
+      "confidence": 96.0,
+      "left": 1109,
+      "top": 1569,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "10%",
+      "confidence": 95.0,
+      "left": 1284,
+      "top": 1569,
+      "width": 45,
+      "height": 17
+    },
+    {
+      "text": "924,00",
+      "confidence": 95.0,
+      "left": 1423,
+      "top": 1569,
+      "width": 76,
+      "height": 20
+    },
+    {
+      "text": "Computer",
+      "confidence": 96.0,
+      "left": 241,
+      "top": 1597,
+      "width": 110,
+      "height": 22
+    },
+    {
+      "text": "|",
+      "confidence": 95.0,
+      "left": 360,
+      "top": 1597,
+      "width": 2,
+      "height": 22
+    },
+    {
+      "text": "Windows",
+      "confidence": 96.0,
+      "left": 373,
+      "top": 1597,
+      "width": 98,
+      "height": 17
+    },
+    {
+      "text": "XP",
+      "confidence": 96.0,
+      "left": 480,
+      "top": 1598,
+      "width": 27,
+      "height": 16
+    },
+    {
+      "text": "Pro",
+      "confidence": 96.0,
+      "left": 516,
+      "top": 1598,
+      "width": 33,
+      "height": 16
+    },
+    {
+      "text": "|",
+      "confidence": 96.0,
+      "left": 560,
+      "top": 1597,
+      "width": 3,
+      "height": 22
+    },
+    {
+      "text": "4GB",
+      "confidence": 92.0,
+      "left": 241,
+      "top": 1625,
+      "width": 44,
+      "height": 17
+    },
+    {
+      "text": "|",
+      "confidence": 92.0,
+      "left": 296,
+      "top": 1625,
+      "width": 3,
+      "height": 22
+    },
+    {
+      "text": "500GB",
+      "confidence": 92.0,
+      "left": 310,
+      "top": 1625,
+      "width": 72,
+      "height": 17
+    },
+    {
+      "text": "SUMMARY",
+      "confidence": 96.0,
+      "left": 135,
+      "top": 1717,
+      "width": 191,
+      "height": 26
+    },
+    {
+      "text": "VAT",
+      "confidence": 91.0,
+      "left": 643,
+      "top": 1803,
+      "width": 49,
+      "height": 16
+    },
+    {
+      "text": "[%]",
+      "confidence": 91.0,
+      "left": 702,
+      "top": 1802,
+      "width": 39,
+      "height": 20
+    },
+    {
+      "text": "Net",
+      "confidence": 95.0,
+      "left": 932,
+      "top": 1803,
+      "width": 42,
+      "height": 16
+    },
+    {
+      "text": "worth",
+      "confidence": 96.0,
+      "left": 983,
+      "top": 1802,
+      "width": 70,
+      "height": 17
+    },
+    {
+      "text": "VAT",
+      "confidence": 95.0,
+      "left": 1191,
+      "top": 1803,
+      "width": 49,
+      "height": 16
+    },
+    {
+      "text": "Gross",
+      "confidence": 96.0,
+      "left": 1353,
+      "top": 1802,
+      "width": 69,
+      "height": 17
+    },
+    {
+      "text": "worth",
+      "confidence": 96.0,
+      "left": 1431,
+      "top": 1802,
+      "width": 71,
+      "height": 17
+    },
+    {
+      "text": "10%",
+      "confidence": 96.0,
+      "left": 670,
+      "top": 1861,
+      "width": 46,
+      "height": 18
+    },
+    {
+      "text": "5",
+      "confidence": 95.0,
+      "left": 958,
+      "top": 1862,
+      "width": 10,
+      "height": 16
+    },
+    {
+      "text": "640,17",
+      "confidence": 95.0,
+      "left": 979,
+      "top": 1861,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "564,02",
+      "confidence": 96.0,
+      "left": 1164,
+      "top": 1861,
+      "width": 74,
+      "height": 20
+    },
+    {
+      "text": "6",
+      "confidence": 96.0,
+      "left": 1406,
+      "top": 1861,
+      "width": 12,
+      "height": 17
+    },
+    {
+      "text": "204,19",
+      "confidence": 96.0,
+      "left": 1427,
+      "top": 1861,
+      "width": 75,
+      "height": 20
+    },
+    {
+      "text": "Total",
+      "confidence": 96.0,
+      "left": 503,
+      "top": 1917,
+      "width": 62,
+      "height": 30
+    },
+    {
+      "text": "$",
+      "confidence": 93.0,
+      "left": 924,
+      "top": 1921,
+      "width": 13,
+      "height": 20
+    },
+    {
+      "text": "5",
+      "confidence": 94.0,
+      "left": 948,
+      "top": 1922,
+      "width": 12,
+      "height": 16
+    },
+    {
+      "text": "640,17",
+      "confidence": 94.0,
+      "left": 971,
+      "top": 1921,
+      "width": 82,
+      "height": 20
+    },
+    {
+      "text": "$",
+      "confidence": 93.0,
+      "left": 1133,
+      "top": 1921,
+      "width": 12,
+      "height": 20
+    },
+    {
+      "text": "564,02",
+      "confidence": 94.0,
+      "left": 1156,
+      "top": 1921,
+      "width": 82,
+      "height": 20
+    },
+    {
+      "text": "$",
+      "confidence": 92.0,
+      "left": 1373,
+      "top": 1921,
+      "width": 13,
+      "height": 20
+    },
+    {
+      "text": "6",
+      "confidence": 94.0,
+      "left": 1396,
+      "top": 1921,
+      "width": 13,
+      "height": 17
+    },
+    {
+      "text": "204,19",
+      "confidence": 94.0,
+      "left": 1420,
+      "top": 1921,
+      "width": 82,
+      "height": 20
+    }
+  ],
+  "field_provenance": {
+    "invoice_number": {
+      "value": "51109338",
+      "boxes": [
+        {
+          "text": "51109338",
+          "confidence": 96.0,
+          "left": 353,
+          "top": 77,
+          "width": 181,
+          "height": 26
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 96.0
+    },
+    "invoice_date": {
+      "value": "2013-04-13",
+      "boxes": [
+        {
+          "text": "04/13/2013",
+          "confidence": 96.0,
+          "left": 805,
+          "top": 145,
+          "width": 171,
+          "height": 26
+        },
+        {
+          "text": "4.",
+          "confidence": 92.0,
+          "left": 171,
+          "top": 1226,
+          "width": 18,
+          "height": 16
+        },
+        {
+          "text": "945-82-2137",
+          "confidence": 92.0,
+          "left": 247,
+          "top": 653,
+          "width": 175,
+          "height": 21
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 93.3333
+    },
+    "seller_name": {
+      "value": "Andrews, Kirby and Valdez",
+      "boxes": [
+        {
+          "text": "Andrews,",
+          "confidence": 96.0,
+          "left": 142,
+          "top": 510,
+          "width": 126,
+          "height": 24
+        },
+        {
+          "text": "Kirby",
+          "confidence": 95.0,
+          "left": 282,
+          "top": 510,
+          "width": 68,
+          "height": 27
+        },
+        {
+          "text": "and",
+          "confidence": 96.0,
+          "left": 361,
+          "top": 510,
+          "width": 48,
+          "height": 21
+        },
+        {
+          "text": "Valdez",
+          "confidence": 96.0,
+          "left": 421,
+          "top": 510,
+          "width": 91,
+          "height": 21
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 95.75
+    },
+    "client_name": {
+      "value": "Becker Ltd",
+      "boxes": [
+        {
+          "text": "Becker",
+          "confidence": 96.0,
+          "left": 837,
+          "top": 510,
+          "width": 93,
+          "height": 21
+        },
+        {
+          "text": "Ltd",
+          "confidence": 96.0,
+          "left": 942,
+          "top": 510,
+          "width": 39,
+          "height": 21
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 96.0
+    },
+    "tax_percentage": {
+      "value": 10,
+      "boxes": [
+        {
+          "text": "10%",
+          "confidence": 96.0,
+          "left": 1284,
+          "top": 1165,
+          "width": 45,
+          "height": 17
+        },
+        {
+          "text": "440,00",
+          "confidence": 96.0,
+          "left": 1423,
+          "top": 1165,
+          "width": 76,
+          "height": 20
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 96.0
+    },
+    "net_worth": {
+      "value": null,
+      "boxes": [],
+      "matched": false,
+      "average_box_confidence": null
+    },
+    "tax_amount": {
+      "value": 564.02,
+      "boxes": [
+        {
+          "text": "4.",
+          "confidence": 92.0,
+          "left": 171,
+          "top": 1226,
+          "width": 18,
+          "height": 16
+        },
+        {
+          "text": "2.",
+          "confidence": 96.0,
+          "left": 172,
+          "top": 1050,
+          "width": 17,
+          "height": 17
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 94.0
+    },
+    "gross_worth": {
+      "value": 6204.19,
+      "boxes": [
+        {
+          "text": "6",
+          "confidence": 96.0,
+          "left": 1406,
+          "top": 1861,
+          "width": 12,
+          "height": 17
+        },
+        {
+          "text": "204,19",
+          "confidence": 96.0,
+          "left": 1427,
+          "top": 1861,
+          "width": 75,
+          "height": 20
+        }
+      ],
+      "matched": true,
+      "average_box_confidence": 96.0
+    }
+  },
+  "fraud_reasoning": {
+    "flags": {
+      "invalid_invoice_number": false,
+      "unknown_seller": true,
+      "ghost_bill": false,
+      "fraud_flag": true,
+      "inconsistent_amounts": {
+        "net_mismatch": false,
+        "tax_mismatch": true,
+        "gross_mismatch": true
+      }
+    },
+    "reasons": [
+      "Seller is outside the configured trusted-seller list.",
+      "Amount consistency check failed: tax_mismatch.",
+      "Amount consistency check failed: gross_mismatch."
+    ]
+  },
+  "artifacts": {
+    "regions_image": "/Users/ashimaverma/OCR/reports/explainability_metrics/batch1-0001_regions.jpg",
+    "confidence_heatmap": "/Users/ashimaverma/OCR/reports/explainability_metrics/batch1-0001_confidence_heatmap.jpg",
+    "markdown_report": "/Users/ashimaverma/OCR/reports/explainability_metrics/batch1-0001_report.md",
+    "explainability_json": "/Users/ashimaverma/OCR/reports/explainability_metrics/batch1-0001_explainability.json"
+  }
+}

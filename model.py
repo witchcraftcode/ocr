@@ -279,9 +279,89 @@ def _split_two_column_party_line(line: str):
     return line.strip(), None
 
 
+def _company_name_score(name: str) -> int:
+    tokens = name.strip().split()
+    if not tokens:
+        return -10
+    last = tokens[-1].rstrip(".").lower()
+    suffixes = {"ltd", "limited", "llc", "inc", "corp", "corporation", "company", "co", "plc", "group"}
+    score = 0
+    if last in suffixes:
+        score += 4
+    if "-" in name and len(tokens) <= 2:
+        score += 3
+    if "," in name and " and " in f" {name.lower()} ":
+        score += 4
+    if len(tokens) <= 6:
+        score += 1
+    return score
+
+
+def _company_prefix_match(segment: str):
+    segment = segment.strip().replace(";", ",")
+    words = r"[A-Z][A-Za-z'`\-]+"
+    patterns = (
+        rf"{words},\s+{words}\s+and\s+{words}\b",
+        rf"{words}\s+and\s+(?:Sons|Daughters|Group|Company)\b",
+        rf"{words}(?:\s+{words})?\s+(?:Ltd|Limited|LLC|Inc|Corp|Corporation|Company|PLC|Group)\b",
+        rf"{words}(?:\s+{words})?\s+Co\.?(?![A-Za-z])",
+        rf"{words}-{words}\b",
+    )
+    for pattern in patterns:
+        match = re.match(pattern, segment.strip())
+        if match:
+            return match.group(0).strip()
+    return None
+
+
+def _split_company_names(segment: str):
+    segment = segment.strip().replace(";", ",")
+    first = _company_prefix_match(segment)
+    if first:
+        rest = segment[len(first):].strip()
+        if rest:
+            return first, rest
+
+    tokens = segment.strip().split()
+    if len(tokens) < 2:
+        return segment.strip() or None, None
+
+    best = (None, None, -100)
+    for idx in range(1, len(tokens)):
+        left = " ".join(tokens[:idx])
+        right = " ".join(tokens[idx:])
+        score = _company_name_score(left) + _company_name_score(right)
+        if score > best[2]:
+            best = (left, right, score)
+    return best[0], best[1]
+
+
+def _extract_single_line_seller_client(text: str):
+    match = re.search(
+        r"Seller:\s*Client:\s*(.+?)(?=\s+Tax\s+Id:|\s+IBAN:|\s+ITEMS\b)",
+        text,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None, None
+
+    party_block = match.group(1).strip()
+    name_match = re.match(
+        r"(.+?)(?=\s+(?:\d{2,}|USS\b|USNS\b|USNV\b|USCGC\b|PSC\b|Unit\b|FPO\b|APO\b|DPO\b|P\.?O\.?\s+Box\b))",
+        party_block,
+        re.IGNORECASE,
+    )
+    name_segment = name_match.group(1).strip() if name_match else party_block
+    return _split_company_names(name_segment)
+
+
 def extract_seller_client(text: str):
     seller_name, seller_address = None, []
     client_name, client_address = None, []
+
+    single_seller, single_client = _extract_single_line_seller_client(text)
+    if single_seller or single_client:
+        return single_seller, None, single_client, None
 
     lines = [l.strip() for l in text.split("\n") if l.strip()]
     capture = None
@@ -382,13 +462,14 @@ def extract_summary_amounts(text: str):
 
         amounts = _extract_amount_tokens(line)
         amounts = [amount for amount in amounts if amount is not None]
-        percent_match = re.search(r"(\d{1,2})\s*%", line)
+        percent_matches = re.findall(r"(\d{1,2})\s*%", line)
+        percent_match = percent_matches[-1] if percent_matches else None
         if percent_match and len(amounts) >= 3:
             return {
-                "tax_percentage": int(percent_match.group(1)),
-                "net_worth": amounts[0],
-                "tax_amount": amounts[1],
-                "gross_worth": amounts[2],
+                "tax_percentage": int(percent_match),
+                "net_worth": amounts[-3],
+                "tax_amount": amounts[-2],
+                "gross_worth": amounts[-1],
             }
         if re.search(r"\btotal\b", line, re.IGNORECASE) and len(amounts) >= 3:
             return {
@@ -397,81 +478,6 @@ def extract_summary_amounts(text: str):
                 "gross_worth": amounts[-1],
             }
     return {}
-
-
-def parse_invoice_text(text: str) -> dict:
-    """Parse OCR text into structured invoice fields."""
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-
-    # --- invoice number ---
-    invoice_number = _find_labeled_value(
-        text,
-        ["invoice no", "invoice no.", "invoice number", "invoice #", "inv no", "inv #"],
-        r"([A-Z0-9][A-Z0-9\-\/]*)",
-    )
-    invoice_number = _normalize_invoice_number(invoice_number)
-
-    # --- invoice date ---
-    invoice_date = _find_labeled_value(
-        text,
-        ["date of issue", "invoice date", "date"],
-        r"([0-9]{1,4}[\/\-.][0-9]{1,2}[\/\-.][0-9]{1,4}|[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4})",
-    )
-    invoice_date = _normalize_date(invoice_date)
-
-    # seller/client
-    seller_name, seller_address, client_name, client_address = extract_seller_client(text)
-    seller_name = _canonical_seller_name(seller_name)
-
-    # tax percentage
-    summary_amounts = extract_summary_amounts(text)
-    tax_percentage = summary_amounts.get("tax_percentage")
-    match = re.search(r"(?:VAT|GST|Tax)\s*(?:\[%\]|\(?%\)?|rate)?\s*[:#.\-]?\s*(\d{1,2})(?:\s*%)?", text, re.IGNORECASE)
-    if tax_percentage is None and match:
-        tax_percentage = int(match.group(1))
-
-    gross_worth = summary_amounts.get("gross_worth")
-    if gross_worth is None:
-        gross_worth = _extract_amount_after_labels(
-        text,
-        ["gross worth", "gross amount", "grand total", "total amount", "amount due", "total"],
-        )
-    if gross_worth is None:
-        lines = [l for l in text.splitlines() if l.strip()]
-        if lines:
-            amounts = re.findall(r"-?\d[\d \t,\.]*", lines[-1])
-            if amounts:
-                gross_worth = _parse_amount(amounts[-1])
-
-    # items → net worth
-    item_prices = extract_item_prices(text)
-    net_worth = summary_amounts.get("net_worth")
-    if net_worth is None:
-        net_worth = sum(item_prices) if item_prices else None
-
-    # tax amount (value right under VAT)
-    tax_amount = summary_amounts.get("tax_amount")
-    match = re.search(r"(?:VAT|GST|Tax)\s*(?:\[%\]|\(?%\)?|rate)?\s*[:#.\-]?\s*\d{1,2}\s*%?[ \t]+(-?\d[\d \t,\.]*)", text, re.IGNORECASE)
-    if tax_amount is None and match:
-        tax_amount = _parse_amount(match.group(1))
-    if tax_amount is None:
-        tax_amount = _extract_amount_after_labels(text, ["tax amount", "vat amount", "gst amount"])
-
-    parsed = {
-        "invoice_number": invoice_number,
-        "invoice_date": invoice_date,
-        "seller_name": seller_name,
-        "seller_address": seller_address,
-        "client_name": client_name,
-        "client_address": client_address,
-        "tax_percentage": tax_percentage,
-        "net_worth": net_worth,
-        "items": item_prices,
-        "tax_amount": tax_amount,
-        "gross_worth": gross_worth,
-    }
-    return _reconcile_amounts(parsed)
-
 
 
 # -------------------------
@@ -548,23 +554,3 @@ def check_fraud_flags(df: pd.DataFrame):
             }
         })
     return output
-
-
-# -------------------------
-# Prediction Function
-# -------------------------
-def predict(image: Image.Image):
-    ocr_result = run_ocr(image)
-    ocr_text = ocr_result["text"]
-    parsed_invoice = parse_invoice_text(ocr_text)
-
-    df = pd.DataFrame([parsed_invoice])
-    fraud_checks = check_fraud_flags(df)
-
-    return {
-        "ocr_text": ocr_text,
-        "ocr_confidence": ocr_result["confidence"],
-        "ocr_engine_config": ocr_result["config"],
-        "parsed_invoice": parsed_invoice,
-        "fraud_checks": fraud_checks
-    }

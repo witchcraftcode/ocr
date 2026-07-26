@@ -1,10 +1,16 @@
 import argparse
 import json
 from pathlib import Path
+import sys
 
 from PIL import Image
 
-from model import _normalize_date, _parse_amount, parse_invoice_text, predict
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from custom_invoice_model import InvoiceTokenTagger, _normalize_date, _parse_amount
+from model import run_ocr
 
 
 DEFAULT_FIELDS = (
@@ -17,6 +23,7 @@ DEFAULT_FIELDS = (
     "tax_amount",
     "gross_worth",
 )
+CUSTOM_MODEL_PATH = Path("models/invoice_token_tagger.json")
 
 
 def _load_labels(path: Path):
@@ -54,6 +61,7 @@ def _matches(field, actual, expected, amount_tolerance):
 
 def evaluate(labels_path: Path, image_root: Path, fields, target, amount_tolerance):
     samples = _load_labels(labels_path)
+    custom_model = InvoiceTokenTagger.load(CUSTOM_MODEL_PATH)
     total = 0
     correct = 0
     failures = []
@@ -61,7 +69,17 @@ def evaluate(labels_path: Path, image_root: Path, fields, target, amount_toleran
     for index, sample in enumerate(samples, start=1):
         image_path = image_root / sample["image"]
         expected = sample.get("expected", sample.get("fields", {}))
-        actual = predict(Image.open(image_path).convert("RGB"))["parsed_invoice"]
+        ocr_text = run_ocr(Image.open(image_path).convert("RGB"))["text"]
+        model_fields = custom_model.extract_model_only(ocr_text)["fields"]
+        actual = {
+            "invoice_number": model_fields.get("invoice_number"),
+            "invoice_date": model_fields.get("invoice_date"),
+            "seller_name": model_fields.get("seller_name"),
+            "client_name": model_fields.get("client_name"),
+            "tax_percentage": model_fields.get("tax_percentage"),
+            "tax_amount": model_fields.get("tax_amount"),
+            "gross_worth": model_fields.get("total_amount"),
+        }
 
         for field in fields:
             if field not in expected:

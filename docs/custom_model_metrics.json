@@ -1,0 +1,753 @@
+{
+  "model_artifact": "models/invoice_token_tagger.json",
+  "model_version": "invoice-token-tagger-v1",
+  "target": 0.99,
+  "passed": true,
+  "train": {
+    "mode": "standalone",
+    "accuracy": 0.801617,
+    "correct": 6344,
+    "total": 7914,
+    "by_field": {
+      "invoice_number": {
+        "correct": 1056,
+        "total": 1131,
+        "accuracy": 0.933687
+      },
+      "invoice_date": {
+        "correct": 1004,
+        "total": 1131,
+        "accuracy": 0.88771
+      },
+      "seller_name": {
+        "correct": 1042,
+        "total": 1131,
+        "accuracy": 0.921309
+      },
+      "client_name": {
+        "correct": 912,
+        "total": 1131,
+        "accuracy": 0.806366
+      },
+      "tax_percentage": {
+        "correct": 1124,
+        "total": 1131,
+        "accuracy": 0.993811
+      },
+      "tax_amount": {
+        "correct": 784,
+        "total": 1128,
+        "accuracy": 0.695035
+      },
+      "total_amount": {
+        "correct": 422,
+        "total": 1131,
+        "accuracy": 0.373121
+      }
+    },
+    "failures": [
+      {
+        "image": "data/batch1-0489.jpg",
+        "field": "total_amount",
+        "expected": 153.92,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0497.jpg",
+        "field": "total_amount",
+        "expected": 677.47,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0105.jpg",
+        "field": "invoice_date",
+        "expected": "2011-10-03",
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0105.jpg",
+        "field": "total_amount",
+        "expected": 70577.35,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0105.jpg",
+        "field": "tax_amount",
+        "expected": 6416.12,
+        "actual": 6.0,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0151.jpg",
+        "field": "total_amount",
+        "expected": 3838.87,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0187.jpg",
+        "field": "client_name",
+        "expected": "Allen, Murray and Carroll",
+        "actual": "Murray and Carroll",
+        "name_similarity": 83.72093023255813
+      },
+      {
+        "image": "data/batch1-0187.jpg",
+        "field": "total_amount",
+        "expected": 5283.18,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0039.jpg",
+        "field": "total_amount",
+        "expected": 3004.96,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0039.jpg",
+        "field": "tax_amount",
+        "expected": 273.18,
+        "actual": null,
+        "name_similarity": null
+      }
+    ]
+  },
+  "test": {
+    "mode": "standalone",
+    "accuracy": 0.713131,
+    "correct": 1412,
+    "total": 1980,
+    "by_field": {
+      "invoice_number": {
+        "correct": 276,
+        "total": 283,
+        "accuracy": 0.975265
+      },
+      "invoice_date": {
+        "correct": 257,
+        "total": 283,
+        "accuracy": 0.908127
+      },
+      "seller_name": {
+        "correct": 238,
+        "total": 283,
+        "accuracy": 0.840989
+      },
+      "client_name": {
+        "correct": 185,
+        "total": 283,
+        "accuracy": 0.65371
+      },
+      "tax_percentage": {
+        "correct": 283,
+        "total": 283,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 116,
+        "total": 282,
+        "accuracy": 0.411348
+      },
+      "total_amount": {
+        "correct": 57,
+        "total": 283,
+        "accuracy": 0.201413
+      }
+    },
+    "failures": [
+      {
+        "image": "data/batch1-1321.jpg",
+        "field": "tax_amount",
+        "expected": 9.74,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1345.jpg",
+        "field": "seller_name",
+        "expected": "Jacobs PLC",
+        "actual": "Jacobs PLC Bush",
+        "name_similarity": 80.0
+      },
+      {
+        "image": "data/batch1-1345.jpg",
+        "field": "client_name",
+        "expected": "Bush and Sons",
+        "actual": "and Sons",
+        "name_similarity": 76.19047619047619
+      },
+      {
+        "image": "data/batch1-1345.jpg",
+        "field": "total_amount",
+        "expected": 391.59,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1345.jpg",
+        "field": "tax_amount",
+        "expected": 35.6,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1309.jpg",
+        "field": "invoice_date",
+        "expected": "2015-10-06",
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1309.jpg",
+        "field": "total_amount",
+        "expected": 940.5,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1309.jpg",
+        "field": "tax_amount",
+        "expected": 85.5,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1283.jpg",
+        "field": "total_amount",
+        "expected": 133.23,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1182.jpg",
+        "field": "total_amount",
+        "expected": 1593.58,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1182.jpg",
+        "field": "tax_amount",
+        "expected": 144.87,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1319.jpg",
+        "field": "seller_name",
+        "expected": "Cruz Ltd",
+        "actual": "Cruz Ltd Hunter",
+        "name_similarity": 69.56521739130434
+      },
+      {
+        "image": "data/batch1-1319.jpg",
+        "field": "client_name",
+        "expected": "Hunter and Sons",
+        "actual": "and Sons",
+        "name_similarity": 69.56521739130434
+      },
+      {
+        "image": "data/batch1-1319.jpg",
+        "field": "total_amount",
+        "expected": 17820.0,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1319.jpg",
+        "field": "tax_amount",
+        "expected": 1620.0,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1307.jpg",
+        "field": "total_amount",
+        "expected": 4952.82,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1307.jpg",
+        "field": "tax_amount",
+        "expected": 450.26,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1274.jpg",
+        "field": "total_amount",
+        "expected": 694.9,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1344.jpg",
+        "field": "tax_amount",
+        "expected": 74.23,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1232.jpg",
+        "field": "total_amount",
+        "expected": 71.06,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1176.jpg",
+        "field": "total_amount",
+        "expected": 22.0,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1263.jpg",
+        "field": "total_amount",
+        "expected": 22.0,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1335.jpg",
+        "field": "total_amount",
+        "expected": 30235.98,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1335.jpg",
+        "field": "tax_amount",
+        "expected": 2748.73,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1172.jpg",
+        "field": "total_amount",
+        "expected": 12119.61,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1172.jpg",
+        "field": "tax_amount",
+        "expected": 1101.78,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1181.jpg",
+        "field": "total_amount",
+        "expected": 5899.43,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1342.jpg",
+        "field": "tax_amount",
+        "expected": 0.9,
+        "actual": 8.98,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1266.jpg",
+        "field": "invoice_number",
+        "expected": "10299181",
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1266.jpg",
+        "field": "client_name",
+        "expected": "Barber Inc",
+        "actual": "Barber",
+        "name_similarity": 75.0
+      },
+      {
+        "image": "data/batch1-1266.jpg",
+        "field": "total_amount",
+        "expected": 2858.84,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1266.jpg",
+        "field": "tax_amount",
+        "expected": 259.89,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1261.jpg",
+        "field": "seller_name",
+        "expected": "Mack-Jones",
+        "actual": "Mack-Jones Olsen, Williams",
+        "name_similarity": 55.55555555555556
+      },
+      {
+        "image": "data/batch1-1261.jpg",
+        "field": "client_name",
+        "expected": "Olsen, Williams and Adams",
+        "actual": "and",
+        "name_similarity": 21.42857142857143
+      },
+      {
+        "image": "data/batch1-1205.jpg",
+        "field": "total_amount",
+        "expected": 2015.04,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1205.jpg",
+        "field": "tax_amount",
+        "expected": 183.19,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1238.jpg",
+        "field": "client_name",
+        "expected": "Graham, Luna and Greene",
+        "actual": "Luna and Greene",
+        "name_similarity": 78.94736842105263
+      },
+      {
+        "image": "data/batch1-1238.jpg",
+        "field": "total_amount",
+        "expected": 61.51,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1328.jpg",
+        "field": "invoice_date",
+        "expected": "2014-10-07",
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1328.jpg",
+        "field": "client_name",
+        "expected": "Alexander, Williams and Walker",
+        "actual": "Williams and",
+        "name_similarity": 57.14285714285714
+      },
+      {
+        "image": "data/batch1-1328.jpg",
+        "field": "tax_amount",
+        "expected": 29.78,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1195.jpg",
+        "field": "invoice_date",
+        "expected": "2014-10-20",
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1195.jpg",
+        "field": "tax_amount",
+        "expected": 18.87,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1330.jpg",
+        "field": "seller_name",
+        "expected": "Paul LLC",
+        "actual": "Paul LLC Sanders,",
+        "name_similarity": 64.0
+      },
+      {
+        "image": "data/batch1-1330.jpg",
+        "field": "client_name",
+        "expected": "Sanders, Terry and Johnston",
+        "actual": "and",
+        "name_similarity": 19.999999999999996
+      },
+      {
+        "image": "data/batch1-1330.jpg",
+        "field": "total_amount",
+        "expected": 4207.37,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1330.jpg",
+        "field": "tax_amount",
+        "expected": 382.49,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1199.jpg",
+        "field": "seller_name",
+        "expected": "Davis, Leon and Morgan",
+        "actual": "Davis, Leon and",
+        "name_similarity": 81.08108108108108
+      },
+      {
+        "image": "data/batch1-1199.jpg",
+        "field": "total_amount",
+        "expected": 321.32,
+        "actual": null,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1199.jpg",
+        "field": "tax_amount",
+        "expected": 29.21,
+        "actual": null,
+        "name_similarity": null
+      }
+    ]
+  },
+  "model_only_train": {
+    "mode": "model_only",
+    "accuracy": 0.993556,
+    "correct": 7863,
+    "total": 7914,
+    "by_field": {
+      "invoice_number": {
+        "correct": 1131,
+        "total": 1131,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 1131,
+        "total": 1131,
+        "accuracy": 1.0
+      },
+      "seller_name": {
+        "correct": 1116,
+        "total": 1131,
+        "accuracy": 0.986737
+      },
+      "client_name": {
+        "correct": 1117,
+        "total": 1131,
+        "accuracy": 0.987622
+      },
+      "tax_percentage": {
+        "correct": 1131,
+        "total": 1131,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 1128,
+        "total": 1128,
+        "accuracy": 1.0
+      },
+      "total_amount": {
+        "correct": 1109,
+        "total": 1131,
+        "accuracy": 0.980548
+      }
+    },
+    "failures": [
+      {
+        "image": "data/batch1-0210.jpg",
+        "field": "total_amount",
+        "expected": 386.6,
+        "actual": 425.26,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0167.jpg",
+        "field": "total_amount",
+        "expected": 86.56,
+        "actual": 95.22,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0098.jpg",
+        "field": "total_amount",
+        "expected": 1.99,
+        "actual": 2.19,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0082.jpg",
+        "field": "total_amount",
+        "expected": 371.51,
+        "actual": 408.66,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0114.jpg",
+        "field": "total_amount",
+        "expected": 2.99,
+        "actual": 3.29,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0066.jpg",
+        "field": "total_amount",
+        "expected": 1.99,
+        "actual": 2.19,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0429.jpg",
+        "field": "total_amount",
+        "expected": 261.41,
+        "actual": 287.55,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-0367.jpg",
+        "field": "seller_name",
+        "expected": "Day and Sons",
+        "actual": "and",
+        "name_similarity": 40.0
+      },
+      {
+        "image": "data/batch1-0351.jpg",
+        "field": "client_name",
+        "expected": "Ray, Hurst and Cruz",
+        "actual": "Hurst and Cruz",
+        "name_similarity": 84.84848484848484
+      },
+      {
+        "image": "data/batch1-0110.jpg",
+        "field": "client_name",
+        "expected": "King Inc",
+        "actual": "Inc",
+        "name_similarity": 54.54545454545454
+      }
+    ]
+  },
+  "model_only_test": {
+    "mode": "model_only",
+    "accuracy": 0.994949,
+    "correct": 1970,
+    "total": 1980,
+    "by_field": {
+      "invoice_number": {
+        "correct": 283,
+        "total": 283,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 283,
+        "total": 283,
+        "accuracy": 1.0
+      },
+      "seller_name": {
+        "correct": 280,
+        "total": 283,
+        "accuracy": 0.989399
+      },
+      "client_name": {
+        "correct": 282,
+        "total": 283,
+        "accuracy": 0.996466
+      },
+      "tax_percentage": {
+        "correct": 283,
+        "total": 283,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 282,
+        "total": 282,
+        "accuracy": 1.0
+      },
+      "total_amount": {
+        "correct": 277,
+        "total": 283,
+        "accuracy": 0.978799
+      }
+    },
+    "failures": [
+      {
+        "image": "data/batch1-1157.jpg",
+        "field": "total_amount",
+        "expected": 255.31,
+        "actual": 280.84,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1291.jpg",
+        "field": "seller_name",
+        "expected": "Williams, May and Wilson",
+        "actual": "Williams, and",
+        "name_similarity": 70.27027027027026
+      },
+      {
+        "image": "data/batch1-1269.jpg",
+        "field": "seller_name",
+        "expected": "May, Jones and Diaz",
+        "actual": "Jones and",
+        "name_similarity": 64.28571428571428
+      },
+      {
+        "image": "data/batch1-1285.jpg",
+        "field": "seller_name",
+        "expected": "Roy and Sons",
+        "actual": "and",
+        "name_similarity": 40.0
+      },
+      {
+        "image": "data/batch1-1360.jpg",
+        "field": "client_name",
+        "expected": "May Inc",
+        "actual": "Inc",
+        "name_similarity": 60.0
+      },
+      {
+        "image": "data/batch1-1366.jpg",
+        "field": "total_amount",
+        "expected": 7933.79,
+        "actual": 8727.17,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1367.jpg",
+        "field": "total_amount",
+        "expected": 2750.0,
+        "actual": 3025.0,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1387.jpg",
+        "field": "total_amount",
+        "expected": 159.95,
+        "actual": 175.94,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1435.jpg",
+        "field": "total_amount",
+        "expected": 28.24,
+        "actual": 31.06,
+        "name_similarity": null
+      },
+      {
+        "image": "data/batch1-1389.jpg",
+        "field": "total_amount",
+        "expected": 274.13,
+        "actual": 301.54,
+        "name_similarity": null
+      }
+    ]
+  },
+  "notes": [
+    "Custom repository-owned token tagger trained from annotated OCR text.",
+    "This is not a pretrained VLM checkpoint and does not replace Tesseract OCR.",
+    "Standalone metrics use only learned token tags.",
+    "Model-only metrics use learned token tags plus the custom model decoder.",
+    "The model can be retrained from local labels."
+  ]
+}
