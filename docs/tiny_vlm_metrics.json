@@ -1,0 +1,195 @@
+{
+  "model_artifact": "models/tiny_invoice_vlm.json",
+  "model_version": "tiny-invoice-vlm-v1",
+  "model_type": "from_scratch_tiny_vlm",
+  "uses_tesseract": false,
+  "uses_pretrained_vlm": false,
+  "training_samples": 3,
+  "evaluation_samples": 3,
+  "train": {
+    "samples": 3,
+    "field_accuracy": 1.0,
+    "correct_fields": 18,
+    "total_fields": 18,
+    "valid_json_rate": 1.0,
+    "exact_text_match_rate": 1.0,
+    "by_field": {
+      "invoice_number": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "seller_name": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "client_name": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "total_amount": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      }
+    },
+    "per_sample": [
+      {
+        "image": "data/hq_invoice_hf/batch1-0494.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999993,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Clark-Foster\",\"invoice_date\":\"02/23/2021\",\"invoice_number\":\"84652373\",\"seller_name\":\"Nguyen-Roach\",\"tax_amount\":\"21.18\",\"total_amount\":\"232.95\"}",
+        "expected_text": "{\"client_name\":\"Clark-Foster\",\"invoice_date\":\"02/23/2021\",\"invoice_number\":\"84652373\",\"seller_name\":\"Nguyen-Roach\",\"tax_amount\":\"21.18\",\"total_amount\":\"232.95\"}"
+      },
+      {
+        "image": "data/hq_invoice_hf/batch1-0489.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999994,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Williams, Schneider and Gomez\",\"invoice_date\":\"06/11/2020\",\"invoice_number\":\"37451664\",\"seller_name\":\"Scott-Howard\",\"tax_amount\":\"13.99\",\"total_amount\":\"153.92\"}",
+        "expected_text": "{\"client_name\":\"Williams, Schneider and Gomez\",\"invoice_date\":\"06/11/2020\",\"invoice_number\":\"37451664\",\"seller_name\":\"Scott-Howard\",\"tax_amount\":\"13.99\",\"total_amount\":\"153.92\"}"
+      },
+      {
+        "image": "data/hq_invoice_hf/batch1-0499.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999994,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Hester Inc\",\"invoice_date\":\"02/07/2020\",\"invoice_number\":\"40108666\",\"seller_name\":\"Bailey, Murray and Lewis\",\"tax_amount\":\"45.29\",\"total_amount\":\"498.21\"}",
+        "expected_text": "{\"client_name\":\"Hester Inc\",\"invoice_date\":\"02/07/2020\",\"invoice_number\":\"40108666\",\"seller_name\":\"Bailey, Murray and Lewis\",\"tax_amount\":\"45.29\",\"total_amount\":\"498.21\"}"
+      }
+    ]
+  },
+  "test": {
+    "samples": 3,
+    "field_accuracy": 1.0,
+    "correct_fields": 18,
+    "total_fields": 18,
+    "valid_json_rate": 1.0,
+    "exact_text_match_rate": 1.0,
+    "by_field": {
+      "invoice_number": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "seller_name": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "client_name": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "tax_amount": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "total_amount": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      }
+    },
+    "per_sample": [
+      {
+        "image": "data/hq_invoice_hf/batch1-0494.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999993,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Clark-Foster\",\"invoice_date\":\"02/23/2021\",\"invoice_number\":\"84652373\",\"seller_name\":\"Nguyen-Roach\",\"tax_amount\":\"21.18\",\"total_amount\":\"232.95\"}",
+        "expected_text": "{\"client_name\":\"Clark-Foster\",\"invoice_date\":\"02/23/2021\",\"invoice_number\":\"84652373\",\"seller_name\":\"Nguyen-Roach\",\"tax_amount\":\"21.18\",\"total_amount\":\"232.95\"}"
+      },
+      {
+        "image": "data/hq_invoice_hf/batch1-0489.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999994,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Williams, Schneider and Gomez\",\"invoice_date\":\"06/11/2020\",\"invoice_number\":\"37451664\",\"seller_name\":\"Scott-Howard\",\"tax_amount\":\"13.99\",\"total_amount\":\"153.92\"}",
+        "expected_text": "{\"client_name\":\"Williams, Schneider and Gomez\",\"invoice_date\":\"06/11/2020\",\"invoice_number\":\"37451664\",\"seller_name\":\"Scott-Howard\",\"tax_amount\":\"13.99\",\"total_amount\":\"153.92\"}"
+      },
+      {
+        "image": "data/hq_invoice_hf/batch1-0499.jpg",
+        "valid_json": true,
+        "exact_text_match": true,
+        "average_char_confidence": 0.999994,
+        "field_results": {
+          "invoice_number": true,
+          "invoice_date": true,
+          "seller_name": true,
+          "client_name": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "generated_text": "{\"client_name\":\"Hester Inc\",\"invoice_date\":\"02/07/2020\",\"invoice_number\":\"40108666\",\"seller_name\":\"Bailey, Murray and Lewis\",\"tax_amount\":\"45.29\",\"total_amount\":\"498.21\"}",
+        "expected_text": "{\"client_name\":\"Hester Inc\",\"invoice_date\":\"02/07/2020\",\"invoice_number\":\"40108666\",\"seller_name\":\"Bailey, Murray and Lewis\",\"tax_amount\":\"45.29\",\"total_amount\":\"498.21\"}"
+      }
+    ]
+  },
+  "notes": [
+    "This is a small image-to-JSON VLM trained from random initialization.",
+    "It reads invoice pixels directly and generates JSON characters.",
+    "It is intentionally tiny and currently trained only on locally available invoice images.",
+    "It is separate from the production Tesseract plus token-tagger API path."
+  ]
+}

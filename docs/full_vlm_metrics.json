@@ -1,0 +1,554 @@
+{
+  "model_artifact": "models/full_invoice_vlm.pt",
+  "model_version": "full-invoice-vlm-v2",
+  "model_type": "from_scratch_cnn_attention_gru_vlm",
+  "uses_tesseract": false,
+  "uses_pretrained_vlm": false,
+  "training_samples": 1272,
+  "evaluation_samples": 142,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.294262,
+      "seconds": 19.0163
+    },
+    {
+      "epoch": 2,
+      "loss": 1.049232,
+      "seconds": 19.0274
+    },
+    {
+      "epoch": 3,
+      "loss": 0.799127,
+      "seconds": 18.7398
+    },
+    {
+      "epoch": 4,
+      "loss": 0.712328,
+      "seconds": 18.7361
+    },
+    {
+      "epoch": 5,
+      "loss": 0.66721,
+      "seconds": 18.5089
+    },
+    {
+      "epoch": 6,
+      "loss": 0.63542,
+      "seconds": 18.9207
+    },
+    {
+      "epoch": 7,
+      "loss": 0.6087,
+      "seconds": 19.0667
+    },
+    {
+      "epoch": 8,
+      "loss": 0.589011,
+      "seconds": 18.8805
+    },
+    {
+      "epoch": 9,
+      "loss": 0.574117,
+      "seconds": 19.2846
+    },
+    {
+      "epoch": 10,
+      "loss": 0.561385,
+      "seconds": 19.5857
+    },
+    {
+      "epoch": 11,
+      "loss": 0.55149,
+      "seconds": 18.7668
+    },
+    {
+      "epoch": 12,
+      "loss": 0.541496,
+      "seconds": 19.3814
+    },
+    {
+      "epoch": 13,
+      "loss": 0.533299,
+      "seconds": 19.5297
+    },
+    {
+      "epoch": 14,
+      "loss": 0.523969,
+      "seconds": 19.1855
+    },
+    {
+      "epoch": 15,
+      "loss": 0.516863,
+      "seconds": 18.8951
+    },
+    {
+      "epoch": 16,
+      "loss": 0.510178,
+      "seconds": 18.5581
+    },
+    {
+      "epoch": 17,
+      "loss": 0.503742,
+      "seconds": 18.3866
+    },
+    {
+      "epoch": 18,
+      "loss": 0.497944,
+      "seconds": 18.2379
+    },
+    {
+      "epoch": 19,
+      "loss": 0.492059,
+      "seconds": 18.8018
+    },
+    {
+      "epoch": 20,
+      "loss": 0.485113,
+      "seconds": 18.6611
+    }
+  ],
+  "train": {
+    "samples": 100,
+    "field_accuracy": 0.005,
+    "correct_fields": 3,
+    "total_fields": 600,
+    "valid_json_rate": 0.99,
+    "exact_text_match_rate": 0.0,
+    "latency_seconds": 1.8067,
+    "by_field": {
+      "invoice_number": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "invoice_date": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "seller_name": {
+        "correct": 1,
+        "total": 100,
+        "accuracy": 0.01
+      },
+      "client_name": {
+        "correct": 1,
+        "total": 100,
+        "accuracy": 0.01
+      },
+      "tax_amount": {
+        "correct": 1,
+        "total": 100,
+        "accuracy": 0.01
+      },
+      "total_amount": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      }
+    },
+    "failures": [
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "invoice_number",
+        "expected": "18001573",
+        "actual": "91193515",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "invoice_date",
+        "expected": "12/30/2012",
+        "actual": "01/19/2019",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "seller_name",
+        "expected": "Mcgrath-Ruiz",
+        "actual": "Cooper Ltd",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "client_name",
+        "expected": "Chavez, Burke and Jones",
+        "actual": "Cooper, Coleman and Martinez",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "tax_amount",
+        "expected": "10.10",
+        "actual": "11.99",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0903.jpg",
+        "field": "total_amount",
+        "expected": "111.07",
+        "actual": "119.99",
+        "generated_text": "{\"client_name\":\"Cooper, Coleman and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91193515\",\"seller_name\":\"Cooper Ltd\",\"tax_amount\":\"11.99\",\"total_amount\":\"119.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "invoice_number",
+        "expected": "77725914",
+        "actual": "24425191",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "invoice_date",
+        "expected": "09/01/2018",
+        "actual": "01/12/2012",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "seller_name",
+        "expected": "Sims, Salinas and Tanner",
+        "actual": "Campbell, Martin and Martinez",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "client_name",
+        "expected": "Coleman, Mccoy and Cooper",
+        "actual": "Martinez, Martin and Martinez",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "tax_amount",
+        "expected": "81.26",
+        "actual": "21.99",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0864.jpg",
+        "field": "total_amount",
+        "expected": "812.56",
+        "actual": "212.99",
+        "generated_text": "{\"client_name\":\"Martinez, Martin and Martinez\",\"invoice_date\":\"01/12/2012\",\"invoice_number\":\"24425191\",\"seller_name\":\"Campbell, Martin and Martinez\",\"tax_amount\":\"21.99\",\"total_amount\":\"212.99\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "invoice_number",
+        "expected": "99053443",
+        "actual": "91191111",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "invoice_date",
+        "expected": "06/04/2019",
+        "actual": "01/19/2019",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "seller_name",
+        "expected": "Chavez, Morton and Gonzales",
+        "actual": "Martin, Martin and Campbell",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "client_name",
+        "expected": "Walters, Cantu and Duran",
+        "actual": "Martinez, Brown and Martinez",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "tax_amount",
+        "expected": "20,89",
+        "actual": "10.19",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0839.jpg",
+        "field": "total_amount",
+        "expected": "229,79",
+        "actual": "112.19",
+        "generated_text": "{\"client_name\":\"Martinez, Brown and Martinez\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91191111\",\"seller_name\":\"Martin, Martin and Campbell\",\"tax_amount\":\"10.19\",\"total_amount\":\"112.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "invoice_number",
+        "expected": "18393770",
+        "actual": "91111015",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "invoice_date",
+        "expected": "07/16/2013",
+        "actual": "01/19/2015",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "seller_name",
+        "expected": "Taylor-Davis",
+        "actual": "Coleman LLC",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "client_name",
+        "expected": "Gonzalez Inc",
+        "actual": "Coleman LLC",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "tax_amount",
+        "expected": "394.01",
+        "actual": "1 911,99",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_3/batch1-1163.jpg",
+        "field": "total_amount",
+        "expected": "4334.11",
+        "actual": "11 505,75",
+        "generated_text": "{\"client_name\":\"Coleman LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91111015\",\"seller_name\":\"Coleman LLC\",\"tax_amount\":\"1 911,99\",\"total_amount\":\"11 505,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0925.jpg",
+        "field": "invoice_number",
+        "expected": "54350218",
+        "actual": "91119191",
+        "generated_text": "{\"client_name\":\"Coleman, Campbell and Martinez\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"91119191\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"11.19\",\"total_amount\":\"112.19\"}"
+      }
+    ]
+  },
+  "test": {
+    "samples": 100,
+    "field_accuracy": 0.001667,
+    "correct_fields": 1,
+    "total_fields": 600,
+    "valid_json_rate": 1.0,
+    "exact_text_match_rate": 0.0,
+    "latency_seconds": 1.8036,
+    "by_field": {
+      "invoice_number": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "invoice_date": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "seller_name": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "client_name": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "tax_amount": {
+        "correct": 1,
+        "total": 100,
+        "accuracy": 0.01
+      },
+      "total_amount": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      }
+    },
+    "failures": [
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "invoice_number",
+        "expected": "52230192",
+        "actual": "94595391",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "invoice_date",
+        "expected": "08/10/2012",
+        "actual": "09/05/2019",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "seller_name",
+        "expected": "Campbell-Gordon",
+        "actual": "Campbell and Sons",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "client_name",
+        "expected": "Smith, Richardson and Brown",
+        "actual": "Martinez, Moore and Martinez",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "tax_amount",
+        "expected": "1 555.36",
+        "actual": "100.00",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_1/batch1-0405.jpg",
+        "field": "total_amount",
+        "expected": "17 108.96",
+        "actual": "10 901,75",
+        "generated_text": "{\"client_name\":\"Martinez, Moore and Martinez\",\"invoice_date\":\"09/05/2019\",\"invoice_number\":\"94595391\",\"seller_name\":\"Campbell and Sons\",\"tax_amount\":\"100.00\",\"total_amount\":\"10 901,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "invoice_number",
+        "expected": "52721574",
+        "actual": "11191035",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "invoice_date",
+        "expected": "04/13/2019",
+        "actual": "01/19/2015",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "seller_name",
+        "expected": "Young-Wilkinson",
+        "actual": "Coleman Ltd",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "client_name",
+        "expected": "Robertson Inc",
+        "actual": "Martinez LLC",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "tax_amount",
+        "expected": "475.00",
+        "actual": "115.99",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0851.jpg",
+        "field": "total_amount",
+        "expected": "5224.97",
+        "actual": "1 111,75",
+        "generated_text": "{\"client_name\":\"Martinez LLC\",\"invoice_date\":\"01/19/2015\",\"invoice_number\":\"11191035\",\"seller_name\":\"Coleman Ltd\",\"tax_amount\":\"115.99\",\"total_amount\":\"1 111,75\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "invoice_number",
+        "expected": "17695664",
+        "actual": "90201110",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "invoice_date",
+        "expected": "02/27/2015",
+        "actual": "03/19/2019",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "seller_name",
+        "expected": "Daniel, Maxwell and Marshall",
+        "actual": "Martin, Moore and Campbell",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "client_name",
+        "expected": "Clay-Johnson",
+        "actual": "Moore and Sons",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "tax_amount",
+        "expected": "20.83",
+        "actual": "10.00",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0810.jpg",
+        "field": "total_amount",
+        "expected": "229.17",
+        "actual": "102.19",
+        "generated_text": "{\"client_name\":\"Moore and Sons\",\"invoice_date\":\"03/19/2019\",\"invoice_number\":\"90201110\",\"seller_name\":\"Martin, Moore and Campbell\",\"tax_amount\":\"10.00\",\"total_amount\":\"102.19\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "invoice_number",
+        "expected": "65507091",
+        "actual": "91111111",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "invoice_date",
+        "expected": "07/30/2014",
+        "actual": "01/19/2019",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "seller_name",
+        "expected": "Pacheco, Simmons and Coleman",
+        "actual": "Coleman, Campbell and Martinez",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "client_name",
+        "expected": "Hensley LLC",
+        "actual": "Coleman Ltd",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "tax_amount",
+        "expected": "6 142,92",
+        "actual": "1 911,91",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0948.jpg",
+        "field": "total_amount",
+        "expected": "67 572,13",
+        "actual": "11 231,91",
+        "generated_text": "{\"client_name\":\"Coleman Ltd\",\"invoice_date\":\"01/19/2019\",\"invoice_number\":\"91111111\",\"seller_name\":\"Coleman, Campbell and Martinez\",\"tax_amount\":\"1 911,91\",\"total_amount\":\"11 231,91\"}"
+      },
+      {
+        "image": "/Users/ashimaverma/.cache/kagglehub/datasets/osamahosamabdellatif/high-quality-invoice-images-for-ocr/versions/3/batch_1/batch_1/batch1_2/batch1-0571.jpg",
+        "field": "invoice_number",
+        "expected": "57443354",
+        "actual": "91133101",
+        "generated_text": "{\"client_name\":\"Martinez, Martinez and Martinez\",\"invoice_date\":\"09/09/2012\",\"invoice_number\":\"91133101\",\"seller_name\":\"Martinez and Sons\",\"tax_amount\":\"1 913,91\",\"total_amount\":\"1 901,91\"}"
+      }
+    ]
+  },
+  "replacement_status": "not_enabled_until_eval_matches_or_beats_tesseract",
+  "notes": [
+    "This is a full image-to-text VLM architecture trained from random initialization.",
+    "It uses a CNN visual encoder, learned spatial attention, and autoregressive GRU character decoder.",
+    "It does not use Tesseract or pretrained VLM weights during generation.",
+    "Do not replace production OCR until held-out metrics match the current Tesseract pipeline."
+  ]
+}

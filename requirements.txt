@@ -13,3 +13,5 @@ python-dateutil
 PyYAML
 pytest
 httpx
+kagglehub
+torch

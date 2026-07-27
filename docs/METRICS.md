@@ -12,6 +12,7 @@ This document is generated from local repository scripts and should be updated w
 | API response time | **8.5550 sec** |
 | API endpoints | **3** |
 | Custom trained model | **trained** |
+| Full from-scratch VLM | **experimental; not replacement-ready** |
 | Explainability field provenance coverage | **87.5000%** |
 | Active learning status | **ready** |
 
@@ -142,6 +143,25 @@ This document is generated from local repository scripts and should be updated w
 | Scored held-out fields | 1980 |
 | Correct held-out fields | 1970 |
 
+## Full From-Scratch VLM Metrics
+
+| Metric | Value |
+|---|---:|
+| Status | experimental |
+| Model artifact | models/full_invoice_vlm.pt |
+| Model version | full-invoice-vlm-v2 |
+| Model type | from_scratch_cnn_attention_gru_vlm |
+| Uses Tesseract at inference | False |
+| Uses pretrained VLM weights | False |
+| Training samples in latest run | 1272 |
+| Evaluation samples in latest run | 142 |
+| Epochs | 20 |
+| Held-out field accuracy | 0.1667% |
+| Held-out valid JSON rate | 100.0000% |
+| Replacement status | not enabled until evaluation matches or beats Tesseract |
+
+The full VLM exists as a real PyTorch image-to-JSON model trained from random initialization on the Kaggle invoice-image data path. Its latest recorded run produces valid JSON on held-out examples but mostly wrong field values, so the default API remains on the validated Tesseract plus custom-token-tagger backend.
+
 ## Pipeline & System Performance Metrics
 
 | Metric | Value |
@@ -204,5 +224,6 @@ This document is generated from local repository scripts and should be updated w
 - Fraud metrics are synthetic and rule-aligned because the available invoice dataset does not include fraud labels.
 - Detailed raw metrics are stored in `docs/metrics.json`.
 - Custom model raw metrics are stored in `docs/custom_model_metrics.json` when the model has been trained.
+- Full VLM raw metrics are stored in `docs/full_vlm_metrics.json` when the model has been trained.
 - Explainability artifacts are written under `reports/explainability_metrics/` during metrics collection.
 - Active learning labels are stored under `data/active_learning/` and evaluated with `python tools/active_learning.py evaluate`.

@@ -2,10 +2,10 @@
 
 This repository contains one deployable invoice OCR and fraud-detection system, plus one related research notebook:
 
-- A FastAPI service that accepts invoice images, extracts text with Tesseract OCR, parses key invoice fields, and runs simple fraud or duplicate checks.
+- A FastAPI service that accepts invoice images, extracts invoice fields, and runs simple fraud or duplicate checks.
 - An optional research notebook, `infraguard-invoice.ipynb`, that explores structured invoice extraction with a pretrained vision-language model (VLM).
 
-The production API now uses a custom trained token-tagger model plus its own model decoder for OCR text field extraction. The notebook is not used by the API, Docker image, CI workflow, active-learning loop, or generated metrics.
+The default production API uses Tesseract OCR plus a custom trained token-tagger model for field extraction. The repository also includes an opt-in full from-scratch invoice VLM backend that reads pixels directly, generates JSON, and does not call Tesseract during inference. That VLM backend is not the default yet because its latest held-out metrics do not match the validated Tesseract-backed pipeline.
 
 ## Features
 
@@ -19,6 +19,7 @@ The production API now uses a custom trained token-tagger model plus its own mod
 - Generate per-invoice explainability reports with OCR regions, confidence heatmaps, and fraud reasoning.
 - Queue low-confidence invoices for human review and merge corrected labels.
 - Train and evaluate a repository-owned custom invoice field extraction model.
+- Train and evaluate a full from-scratch invoice VLM that reads image pixels and generates JSON.
 
 ## AI Ops Capability Status
 
@@ -29,6 +30,8 @@ The production API now uses a custom trained token-tagger model plus its own mod
 | C. Explainability (regions, heatmaps, fraud reasoning, field provenance) | Yes | `tools/generate_explainability_report.py`, `tools/collect_metrics.py` | `docs/ROBUSTNESS_AI_OPS_PLAN.md`, `docs/METRICS.md` | `docs/metrics.json` |
 | D. Active learning / human correction loop | Yes | `tools/active_learning.py`, `tools/collect_metrics.py` | `docs/ROBUSTNESS_AI_OPS_PLAN.md`, `docs/METRICS.md` | `docs/metrics.json` |
 | E. Custom trained extraction model | Yes | `tools/train_custom_extractor.py` | `docs/CUSTOM_MODEL.md`, `docs/METRICS.md` | `docs/custom_model_metrics.json` |
+| F. Tiny from-scratch VLM proof | Yes | `tools/train_small_vlm.py` | `docs/TINY_VLM.md` | `docs/tiny_vlm_metrics.json` |
+| G. Full from-scratch VLM replacement path | Experimental | `tools/train_full_vlm.py`, `INVOICE_BACKEND=full_vlm` | `docs/FULL_VLM.md` | `docs/full_vlm_metrics.json` |
 
 
 ## Project Structure
@@ -42,13 +45,23 @@ The production API now uses a custom trained token-tagger model plus its own mod
 - `tools/generate_explainability_report.py`: Generates OCR box overlays, confidence heatmaps, parsed fields, and fraud reasoning reports.
 - `tools/active_learning.py`: Queues low-confidence invoices, creates human correction templates, and merges corrected labels.
 - `tools/train_custom_extractor.py`: Trains the custom OCR-token field extraction model and writes a model artifact.
+- `tools/train_small_vlm.py`: Trains a tiny image-to-JSON VLM from random initialization using local invoice images.
+- `tools/train_full_vlm.py`: Downloads or reads the Kaggle invoice dataset, trains the full OCR-free image-to-JSON VLM from random initialization, and records metrics.
 - `custom_invoice_model.py`: Loads, saves, and runs the custom trained token tagger.
+- `small_vlm.py`: Defines the tiny from-scratch invoice VLM, visual encoder, character decoder, and artifact format.
+- `full_invoice_vlm.py`: Defines the full from-scratch invoice VLM, CNN visual encoder, GRU character decoder, tokenizer, checkpoint format, and inference wrapper.
 - `docs/METRICS.md`: Human-readable metrics report generated from local evaluation scripts.
 - `docs/metrics.json`: Machine-readable metrics generated from the same evaluation run.
 - `docs/CUSTOM_MODEL.md`: Documents the custom trained model artifact and its standalone accuracy.
 - `docs/custom_model_metrics.json`: Raw metrics from the latest custom model training run.
+- `docs/TINY_VLM.md`: Documents the tiny from-scratch VLM proof model.
+- `docs/tiny_vlm_metrics.json`: Raw metrics from the latest tiny VLM training run.
+- `docs/FULL_VLM.md`: Documents the full from-scratch VLM architecture, KaggleHub dataset workflow, backend switch, and current replacement gate.
+- `docs/full_vlm_metrics.json`: Raw metrics from the latest full VLM training run.
 - `docs/ROBUSTNESS_AI_OPS_PLAN.md`: Tracks robustness, baseline, explainability, and active-learning capabilities.
 - `models/invoice_token_tagger.json`: Custom trained invoice field extraction model artifact.
+- `models/tiny_invoice_vlm.json`: Tiny from-scratch image-to-JSON VLM artifact.
+- `models/full_invoice_vlm.pt`: Full PyTorch from-scratch image-to-JSON VLM artifact.
 - `docker-compose.yml`: One-command Docker deployment for the custom-model FastAPI service.
 - `data/hq_invoice_hf/`: Local sample metadata and downloaded invoice images used by the metrics scripts.
 - `infraguard-invoice.ipynb`: Optional Kaggle-oriented research notebook for pretrained VLM invoice extraction experiments; not part of the production API or verified metric pipeline.
@@ -112,7 +125,7 @@ Then open:
 
 ### `GET /health`
 
-Returns deployment health plus the loaded custom model version.
+Returns deployment health plus the active backend, model path, and loaded model version.
 
 ### `POST /predict`
 
@@ -189,6 +202,52 @@ The generated artifact is `models/invoice_token_tagger.json`. Its latest standal
 
 Important: the current custom model is a real repository-owned trained artifact. The model-only custom pipeline reaches 99% held-out accuracy using its own decoder.
 
+## Full From-Scratch VLM
+
+The project includes a full OCR-free invoice VLM implemented in PyTorch. It reads invoice image pixels directly with a CNN visual encoder, explicit page coordinates, learned spatial attention, and an autoregressive GRU character decoder that generates field JSON. It is trained from random initialization and does not use Tesseract or pretrained VLM weights during inference.
+
+Download and train on the requested Kaggle dataset:
+
+```bash
+python tools/train_full_vlm.py \
+  --download-kaggle \
+  --output models/full_invoice_vlm.pt \
+  --metrics-output docs/full_vlm_metrics.json \
+  --epochs 100 \
+  --batch-size 16 \
+  --hidden-size 128 \
+  --image-size 96
+```
+
+Run the experimental OCR-free backend:
+
+```bash
+INVOICE_BACKEND=full_vlm uvicorn app:app --reload --host 0.0.0.0 --port 9000
+```
+
+Latest recorded full VLM status: built and trained from scratch, but not production-ready. The full Kaggle-pair run in `docs/full_vlm_metrics.json` has `0.1667%` held-out field accuracy and `100.0000%` valid JSON rate, so the default API remains on the validated `custom` backend until the VLM passes the replacement gate. Details are in `docs/FULL_VLM.md`.
+
+## Tiny From-Scratch VLM
+
+The project also includes a tiny VLM proof model that reads invoice image pixels directly and generates a JSON string. It is separate from the production API path and does not call Tesseract or load pretrained VLM weights during generation.
+
+Train or retrain it with:
+
+```bash
+python tools/train_small_vlm.py \
+  --samples data/hq_invoice_hf/samples.json \
+  --image-root data/hq_invoice_hf \
+  --output models/tiny_invoice_vlm.json \
+  --metrics-output docs/tiny_vlm_metrics.json \
+  --train-ratio 1.0 \
+  --epochs 600 \
+  --learning-rate 0.8
+```
+
+The generated artifact is `models/tiny_invoice_vlm.json`. Its current metrics are recorded in `docs/tiny_vlm_metrics.json` and summarized in `docs/TINY_VLM.md`.
+
+Important: this is a small from-scratch VLM proof trained on the locally available invoice images. It is not a foundation-scale VLM and its 100% local proof-set accuracy is not a broad generalization claim.
+
 ## Current Limitations
 
 - Uploaded invoices are stored only in memory and are lost when the API restarts.
@@ -196,6 +255,8 @@ Important: the current custom model is a real repository-owned trained artifact.
 - OCR quality depends heavily on image quality and Tesseract output.
 - The notebook still contains Kaggle-oriented paths and exploratory code.
 - The reported high extraction accuracy applies to the custom token-tagger model plus its model decoder, not to a custom-trained VLM.
+- The tiny from-scratch VLM is a separate proof artifact trained on only the local invoice images, not the production extractor.
+- The full from-scratch VLM is implemented and trainable, but its current recorded held-out metrics are not good enough to replace Tesseract by default.
 - Amount inconsistency checks are returned in the response, but the final `fraud_flag` currently uses invoice number, seller whitelist, and missing seller checks.
 
 ## Development

@@ -1,12 +1,32 @@
+import os
+from pathlib import Path
+
 from fastapi import FastAPI, UploadFile, File
 from PIL import Image
 import pandas as pd
 from custom_invoice_model import InvoiceTokenTagger
+from full_invoice_vlm import FullInvoiceVLM
 from model import check_duplicates, check_fraud_flags, run_ocr
 
 app = FastAPI(title="Invoice Fraud Detection API")
 CUSTOM_MODEL_PATH = "models/invoice_token_tagger.json"
-custom_model = InvoiceTokenTagger.load(CUSTOM_MODEL_PATH)
+FULL_VLM_MODEL_PATH = os.getenv("FULL_VLM_MODEL_PATH", "models/full_invoice_vlm.pt")
+INVOICE_BACKEND = os.getenv("INVOICE_BACKEND", "custom").strip().lower()
+
+custom_model = None
+full_vlm_model = None
+
+if INVOICE_BACKEND == "full_vlm":
+    if not Path(FULL_VLM_MODEL_PATH).exists():
+        raise RuntimeError(
+            f"INVOICE_BACKEND=full_vlm requires a trained model at {FULL_VLM_MODEL_PATH}. "
+            "Run tools/train_full_vlm.py first."
+        )
+    full_vlm_model = FullInvoiceVLM.load(FULL_VLM_MODEL_PATH)
+elif INVOICE_BACKEND == "custom":
+    custom_model = InvoiceTokenTagger.load(CUSTOM_MODEL_PATH)
+else:
+    raise RuntimeError("INVOICE_BACKEND must be either 'custom' or 'full_vlm'.")
 
 # In-memory invoice storage
 invoices = []
@@ -19,8 +39,14 @@ async def health():
     """
     return {
         "status": "ok",
-        "model_version": custom_model.metadata.get("version", "invoice-token-tagger-v1"),
-        "model_path": CUSTOM_MODEL_PATH,
+        "backend": INVOICE_BACKEND,
+        "uses_tesseract": INVOICE_BACKEND == "custom",
+        "model_version": (
+            full_vlm_model.metadata.get("version", "full-invoice-vlm-v1")
+            if full_vlm_model
+            else custom_model.metadata.get("version", "invoice-token-tagger-v1")
+        ),
+        "model_path": FULL_VLM_MODEL_PATH if full_vlm_model else CUSTOM_MODEL_PATH,
     }
 
 
@@ -52,19 +78,48 @@ def _predict_with_custom_model(image: Image.Image):
     }
 
 
+def _predict_with_full_vlm(image: Image.Image):
+    extraction = full_vlm_model.extract(image)
+    fields = extraction["fields"]
+    parsed_invoice = {
+        "invoice_number": fields.get("invoice_number"),
+        "invoice_date": fields.get("invoice_date"),
+        "seller_name": fields.get("seller_name"),
+        "seller_address": None,
+        "client_name": fields.get("client_name"),
+        "client_address": None,
+        "tax_percentage": None,
+        "net_worth": None,
+        "items": [],
+        "tax_amount": fields.get("tax_amount"),
+        "gross_worth": fields.get("total_amount"),
+    }
+
+    return {
+        "ocr_text": extraction["text"],
+        "ocr_confidence": extraction["average_char_confidence"],
+        "ocr_engine_config": "full_vlm_no_tesseract",
+        "model_version": extraction["model_version"],
+        "extraction_sources": {field: "full_vlm_pixels" for field in parsed_invoice},
+        "parsed_invoice": parsed_invoice,
+    }
+
+
 @app.post("/predict")
 async def predict_invoice(file: UploadFile = File(...)):
     """
-    Upload a JPG/PNG invoice image, extract fields using the trained custom
-    model, and run fraud + duplicate checks.
+    Upload a JPG/PNG invoice image, extract invoice fields, and run fraud +
+    duplicate checks.
     """
     global invoices
 
     # Open image
     image = Image.open(file.file).convert("RGB")
 
-    # Run OCR + custom model extraction
-    ocr_result = _predict_with_custom_model(image)
+    if INVOICE_BACKEND == "full_vlm":
+        ocr_result = _predict_with_full_vlm(image)
+    else:
+        ocr_result = _predict_with_custom_model(image)
 
     parsed_invoice = ocr_result["parsed_invoice"]
     parsed_invoice["file_name"] = file.filename
@@ -77,7 +132,10 @@ async def predict_invoice(file: UploadFile = File(...)):
 
     return {
         "ocr_text": ocr_result["ocr_text"],
+        "ocr_confidence": ocr_result["ocr_confidence"],
+        "ocr_engine_config": ocr_result["ocr_engine_config"],
         "model_version": ocr_result["model_version"],
+        "backend": INVOICE_BACKEND,
         "extraction_sources": ocr_result["extraction_sources"],
         "parsed_invoice": parsed_invoice,
         "fraud_checks": fraud_checked,
